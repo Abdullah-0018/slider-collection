@@ -1,0 +1,52 @@
+body{
+margin:0;
+padding:0;
+background-color: rgb(224, 220, 215);
+overflow-x: hidden;
+}
+.slider-main{
+
+    width: 100%;
+    height: 100vh;
+    display:flex;
+    align-items:center;
+   overflow: hidden;
+   cursor: grab;
+
+}
+.slider-wrapper{
+
+    display:flex;
+    flex-wrap:nowrap;
+    transition:transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    
+}
+.image-item{
+    
+    margin:0px 5px;
+    border-radius:20px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+.image-item img{
+    width:100%;
+    height:100%;
+    object-fit: cover;
+    display:block;
+}
+.image-stack{
+    display:flex;
+    flex-direction:column;
+    margin:0px 5px;
+    justify-content:space-between;
+    flex-shrink:0;
+}
+.image-item.small{
+    width:250px;
+    height:250px;
+
+}
+.image-item.large{
+    width: 250px;
+    height:520px;
+}

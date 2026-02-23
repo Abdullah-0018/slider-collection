@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>360° Image Carousel</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 1200px;
+            height: 600px;
+            perspective: 1200px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .carousel {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+
+        .carousel-item {
+            position: absolute;
+            width: 280px;
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            transition: all 0.5s ease;
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .carousel-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .carousel-item.active {
+            transform: scale(1.1);
+            box-shadow: 0 25px 60px rgba(255, 255, 255, 0.2);
+            border-color: #fff;
+            z-index: 10;
+        }
+
+        .overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+            color: white;
+            padding: 15px;
+            border-radius: 0 0 15px 15px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .controls {
+            position: absolute;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .control-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            border-color: rgba(255, 255, 255, 0.6);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .auto-rotate-btn {
+            background: rgba(46, 204, 113, 0.3);
+            border-color: rgba(46, 204, 113, 0.6);
+        }
+
+        .auto-rotate-btn.active {
+            background: rgba(46, 204, 113, 0.6);
+            border-color: rgba(46, 204, 113, 0.8);
+        }
+
+        .indicators {
+            position: absolute;
+            bottom: -160px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .indicator.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .title {
+            position: absolute;
+            top: -80px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            text-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .carousel-container::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-item {
+                width: 240px;
+                height: 150px;
+            }
+            
+            .title {
+                font-size: 24px;
+                top: -60px;
+            }
+            
+            .controls {
+                bottom: -80px;
+                gap: 15px;
+            }
+            
+            .control-btn {
+                padding: 10px 16px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="carousel-container">
+        <h1 class="title">360° Image Gallery</h1>
+        
+        <div class="carousel" id="carousel">
+            <!-- Items will be generated by JavaScript -->
+        </div>
+
+        <div class="controls">
+            <button class="control-btn" onclick="previousImage()">← Previous</button>
+            <button class="control-btn auto-rotate-btn" id="autoRotateBtn" onclick="toggleAutoRotate()">Auto Rotate</button>
+            <button class="control-btn" onclick="nextImage()">Next →</button>
+        </div>
+
+        <div class="indicators" id="indicators">
+            <!-- Indicators will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        // Sample images - replace these URLs with your actual images
+        const images = [
+            {
+                url: 'https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=400&h=300&fit=crop',
+                title: 'Ocean Breeze'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=400&h=300&fit=crop',
+                title: 'Mountain Vista'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop',
+                title: 'Urban Lights'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&h=300&fit=crop',
+                title: 'Desert Sunset'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=400&h=300&fit=crop',
+                title: 'Forest Path'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop',
+                title: 'City Skyline'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1501594907352-04cda38ebc29?w=400&h=300&fit=crop',
+                title: 'Tropical Beach'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=400&h=300&fit=crop',
+                title: 'Autumn Colors'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1502780402662-acc01917949e?w=400&h=300&fit=crop',
+                title: 'Snowy Peaks'
+            },
+            {
+                url: 'https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&h=300&fit=crop',
+                title: 'Valley View'
+            }
+        ];
+
+        let currentIndex = 0;
+        let isAutoRotating = false;
+        let autoRotateInterval;
+        const totalItems = images.length;
+
+        function initializeCarousel() {
+            const carousel = document.getElementById('carousel');
+            const indicators = document.getElementById('indicators');
+            
+            // Clear existing content
+            carousel.innerHTML = '';
+            indicators.innerHTML = '';
+
+            // Create carousel items
+            images.forEach((image, index) => {
+                // Create carousel item
+                const item = document.createElement('div');
+                item.className = 'carousel-item';
+                item.style.backgroundImage = `url(${image.url})`;
+                
+                // Create overlay with title
+                const overlay = document.createElement('div');
+                overlay.className = 'overlay';
+                overlay.textContent = image.title;
+                item.appendChild(overlay);
+                
+                // Add click event
+                item.addEventListener('click', () => goToImage(index));
+                
+                carousel.appendChild(item);
+
+                // Create indicator
+                const indicator = document.createElement('div');
+                indicator.className = 'indicator';
+                indicator.addEventListener('click', () => goToImage(index));
+                indicators.appendChild(indicator);
+            });
+
+            updateCarousel();
+        }
+
+        function updateCarousel() {
+            const carousel = document.getElementById('carousel');
+            const items = carousel.querySelectorAll('.carousel-item');
+            const indicators = document.querySelectorAll('.indicator');
+            
+            items.forEach((item, index) => {
+                const angle = (360 / totalItems) * index;
+                const rotateY = angle - (currentIndex * (360 / totalItems));
+                const translateZ = 300; // Distance from center
+                
+                item.style.transform = `rotateY(${rotateY}deg) translateZ(${translateZ}px)`;
+                
+                // Add active class to current item
+                if (index === currentIndex) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+
+            // Update indicators
+            indicators.forEach((indicator, index) => {
+                if (index === currentIndex) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex + 1) % totalItems;
+            updateCarousel();
+        }
+
+        function previousImage() {
+            currentIndex = (currentIndex - 1 + totalItems) % totalItems;
+            updateCarousel();
+        }
+
+        function goToImage(index) {
+            currentIndex = index;
+            updateCarousel();
+        }
+
+        function toggleAutoRotate() {
+            const btn = document.getElementById('autoRotateBtn');
+            
+            if (isAutoRotating) {
+                clearInterval(autoRotateInterval);
+                isAutoRotating = false;
+                btn.classList.remove('active');
+                btn.textContent = 'Auto Rotate';
+            } else {
+                autoRotateInterval = setInterval(nextImage, 2000);
+                isAutoRotating = true;
+                btn.classList.add('active');
+                btn.textContent = 'Stop Rotate';
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                previousImage();
+            } else if (e.key === 'ArrowRight') {
+                nextImage();
+            } else if (e.key === ' ') {
+                e.preventDefault();
+                toggleAutoRotate();
+            }
+        });
+
+        // Touch/swipe support for mobile
+        let startX = 0;
+        let endX = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            startX = e.touches[0].clientX;
+        });
+
+        document.addEventListener('touchmove', (e) => {
+            endX = e.touches[0].clientX;
+        });
+
+        document.addEventListener('touchend', () => {
+            const threshold = 50;
+            const diff = startX - endX;
+            
+            if (Math.abs(diff) > threshold) {
+                if (diff > 0) {
+                    nextImage();
+                } else {
+                    previousImage();
+                }
+            }
+        });
+
+        // Initialize the carousel when page loads
+        document.addEventListener('DOMContentLoaded', initializeCarousel);
+    </script>
+</body>
+</html>

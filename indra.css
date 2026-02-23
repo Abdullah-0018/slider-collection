@@ -1,0 +1,150 @@
+html,
+body {
+	margin: 0;
+	padding: 0;
+	height: 100%;
+	overflow: hidden;
+}
+
+/* Slider styles */
+.slide-1 {
+	background: linear-gradient(90deg, #FF6F61, #6B5B95);
+}
+
+.splide__slide {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+.slide-content {
+	display: flex;
+	width: 90%;
+	max-width: 1400px;
+	height: 80vh;
+	border-radius: 15px;
+	overflow: hidden;
+	background: rgba(255, 255, 255, 0.2);
+	backdrop-filter: blur(10px);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.content-left {
+	flex: 1;
+	color: white;
+	padding: 40px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.content-left h2 {
+	font-size: 3em;
+	margin: 0;
+}
+
+.content-left p {
+	font-size: 1.2em;
+	margin-top: 10px;
+}
+
+.main-image {
+	margin-top: 30px;
+	border-radius: 10px;
+	overflow: hidden;
+	box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.main-image img {
+	width: 100%;
+	height: auto;
+	display: block;
+}
+
+.content-right {
+	flex: 1.5;
+	background: white;
+	padding: 40px;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	align-items: center;
+}
+
+.right-content-box {
+	width: 100%;
+	max-width: 600px;
+}
+
+.right-content-box h3 {
+	color: #FF6F61;
+	font-size: 2em;
+}
+
+.stats-container {
+	display: flex;
+	justify-content: space-between;
+	margin-top: 30px;
+}
+
+.stat-item {
+	text-align: center;
+	flex: 1;
+}
+
+.stat-value {
+	font-size: 3em;
+	font-weight: bold;
+	color: #6B5B95;
+}
+
+.stat-label {
+	font-size: 0.9em;
+	color: #555;
+	margin-top: 5px;
+}
+
+#fullpage-slider {
+	position: relative;
+}
+
+.top-right-arrows {
+	position: absolute;
+	top: 20px;
+	right: 20px;
+	z-index: 10;
+	display: flex;
+	gap: 10px;
+}
+
+.splide__arrow--prev,
+.splide__arrow--next {
+	position: static;
+	transform: none;
+	background: #fff;
+	color: #000;
+}
+
+.splide__arrow {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+}
+
+.splide__arrow svg {
+	fill: #000;
+}
+
+@media (max-width: 1024px) {
+	.slide-content {
+		flex-direction: column;
+		height: auto;
+	}
+	.content-left,
+	.content-right {
+		padding: 20px;
+	}
+	.content-left h2 {
+		font-size: 2em;
+	}
+}

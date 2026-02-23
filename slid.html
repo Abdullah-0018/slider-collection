@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+       
+#image-slider {
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+
+#image-slider .splide__track {
+  overflow: hidden;
+}
+
+
+#image-slider .splide__slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+}
+
+
+#image-slider .splide__slide img {
+  max-height: 60px;  
+  max-width: 120px;  
+  object-fit: contain; 
+  transition: transform 0.3s ease;
+  opacity: .5;
+}
+#image-slider .splide__slide img:hover{
+  opacity: 1;
+ }
+
+
+#image-slider .splide__slide img:hover {
+  transform: scale(1.1);
+}
+
+
+#image-slider .splide__arrows,
+#image-slider .splide__pagination {
+  display: none !important;
+}
+
+@media (max-width: 768px) {
+  #image-slider .splide__slide img {
+    max-height: 40px;
+    max-width: 80px;
+  }
+}
+
+    </style>
+
+
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+
+<section>
+  <div id="image-slider" class="splide" aria-label="Logos Slider">
+    <div class="splide__track">
+      <ul class="splide__list">
+        <li class="splide__slide">
+          <img src="https://cdn.prod.website-files.com/66f5ae03d26d6036b4047c87/672240da7979d493e7e74d54_LLS_rose_270x%201.png" alt="">
+        </li>
+        <li class="splide__slide">
+          <img src="https://cdn.prod.website-files.com/66f5ae03d26d6036b4047c87/67068a63630a6286f2f2561e_Group_.png-2.avif" alt="">
+        </li>
+        <li class="splide__slide">
+          <img src="https://cdn.prod.website-files.com/66f5ae03d26d6036b4047c87/67068c1127c32f66870fcc54_lovaskin.webp" alt="">
+        </li>
+        <li class="splide__slide">
+          <img src="https://cdn.prod.website-files.com/66f5ae03d26d6036b4047c87/67068c93cfe69704a4e26e39_logo-06%201.png" alt="">
+        </li>
+        <li class="splide__slide">
+          <img src="https://cdn.prod.website-files.com/66f5ae03d26d6036b4047c87/67068c450ff74cde45c23862_617a45aef7c2545faad782a8_logo%201.png" alt="">
+        </li>
+        <li class="splide__slide">
+          <img src="https://cdn.prod.website-files.com/66f5ae03d26d6036b4047c87/67068cd1a33b23509cd5e687_1683000993orange-logo-black.webp" alt="">
+        </li>
+      
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide-extension-auto-scroll@0.5.3/dist/js/splide-extension-auto-scroll.min.js"></script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    new Splide('#image-slider', {
+      type   : 'loop',
+  drag   : 'free',
+  focus  : 'center',
+  perPage: 5,
+  arrows: false,
+  pagination: false,
+  autoScroll: {
+    speed: -2,
+  },
+    }).mount(window.splide.Extensions);
+  });
+</script>
+ 
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Scrollable Card</title>
+<style>
+    .wrapper{
+
+        display:flex;
+        flex-wrap:wrap;
+        gap:10px;
+    }
+.scrollable-card {
+  width: 300px; 
+  height: 300px; 
+  border: 1px solid #ccc;
+  padding: 20px;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+  overflow-y: scroll; 
+  background-color: #fff; 
+  font-family: sans-serif; 
+  color: #333; 
+}
+
+.scrollable-card h2 {
+  margin-top: 0; 
+  color: #007bff; 
+}
+.scrollable-card span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px; 
+  
+}
+.scrollable-card p {
+  line-height: 1.6; 
+}
+.avatar-review{
+    height: 35px;;
+}
+</style>
+</head>
+<body>
+  <div class="wrapper">
+<div class="scrollable-card">
+  <span><img src="https://cdn.prod.website-files.com/66f5ae03d26d6036b4047c87/670d28c0c62f8a8825fcdb78_Imagesreview-2.png" loading="lazy" alt="" class="avatar-review"> <strong>Antoine Alibert</strong></span>
+  <p>
+    This is the content of your card. If the content exceeds the
+    height of the card, a scrollbar will automatically appear, allowing
+    users to scroll through the text. You can add as much text, images,
+    or other HTML elements here as you need.
+  </p>
+  <p>
+    Here's some more content to demonstrate the scrolling functionality.
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+    eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
+    ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+    aliquip ex ea commodo consequat. Duis aute irure dolor in
+    reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+    pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+    culpa qui officia deserunt mollit anim id est laborum.
+  </p>
+  <p>
+    And even more content to ensure the scroller is activated.
+    Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+    accusantium doloremque laudantium, totam rem aperiam, eaque ipsa
+    quae ab illo inventore veritatis et quasi architecto beatae vitae
+    dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit
+    aspernatur aut odit aut fugit, sed quia consequuntur magni dolores
+    eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est,
+    qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit,
+    sed quia non numquam eius modi tempora incidunt ut labore et dolore
+    magnam aliquam quaerat voluptatem.
+  </p>
+</div>
+<div class="scrollable-card">
+  <h2>Your Card Title</h2>
+  <p>
+    This is the content of your card. If the content exceeds the
+    height of the card, a scrollbar will automatically appear, allowing
+    users to scroll through the text. You can add as much text, images,
+    or other HTML elements here as you need.
+  </p>
+  <p>
+    Here's some more content to demonstrate the scrolling functionality.
+    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+    eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim
+    ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut
+    aliquip ex ea commodo consequat. Duis aute irure dolor in
+    reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla
+    pariatur. Excepteur sint occaecat cupidatat non proident, sunt in
+    culpa qui officia deserunt mollit anim id est laborum.
+  </p>
+  <p>
+    And even more content to ensure the scroller is activated.
+    Sed ut perspiciatis unde omnis iste natus error sit voluptatem
+    accusantium doloremque laudantium, totam rem aperiam, eaque ipsa
+    quae ab illo inventore veritatis et quasi architecto beatae vitae
+    dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit
+    aspernatur aut odit aut fugit, sed quia consequuntur magni dolores
+    eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est,
+    qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit,
+    sed quia non numquam eius modi tempora incidunt ut labore et dolore
+    magnam aliquam quaerat voluptatem.
+  </p>
+</div>
+</div>
+</body>
+</html>
+
+<!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full Page Splide Slider</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/css/splide.min.css">
+    <link rel="stylesheet" href="indra.css">
+</head>
+<body>
+
+<section id="fullpage-slider" class="splide" aria-label="Full Page Slider">
+    <div class="splide__track">
+        <ul class="splide__list">
+            <li class="splide__slide slide-1">
+                <div class="slide-content">
+                    <div class="content-left">
+                        <h2>Ils nous ont choisi et ont réussi</h2>
+                        <p>Voici quelques marques que nous avons accompagnées et leurs résultats.</p>
+                        <div class="main-image">
+                           </div>
+                    </div>
+                    <div class="content-right">
+                        <div class="right-content-box">
+                            <h3>Rebelle Snacks</h3>
+                            <p>La marque Rebelle Snacks propose des bonbons sans sucres, vegan et sans gluten. Bref, des bonbons sains...</p>
+                            <div class="stats-container">
+                                <div class="stat-item">
+                                    <div class="stat-value" data-target="2500">+2500</div>
+                                    <div class="stat-label">Leads générés</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" data-target="5">5</div>
+                                    <div class="stat-label">Sold out en jours</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" data-target="5400000">+5.4M</div>
+                                    <div class="stat-label">Comptes touchés</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </li>
+            
+            <li class="splide__slide slide-2">
+                 <div class="slide-content">
+                     <div class="content-left">
+                        <h2>Some other brand</h2>
+                        <p>A description of the second brand and its success.</p>
+                        <div class="main-image">
+                           </div>
+                    </div>
+                    <div class="content-right">
+                        <div class="right-content-box">
+                            <h3>Next Brand</h3>
+                            <p>Description about this brand's campaign and achievements.</p>
+                            <div class="stats-container">
+                                <div class="stat-item">
+                                    <div class="stat-value" data-target="1500">+1500</div>
+                                    <div class="stat-label">New Users</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" data-target="100">100</div>
+                                    <div class="stat-label">Reviews</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-value" data-target="1200000">+1.2M</div>
+                                    <div class="stat-label">Views</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                 </div>
+            </li>
+
+            <li class="splide__slide slide-3">
+                 <div class="slide-content">
+                     </div>
+            </li>
+            
+            <li class="splide__slide slide-4">
+                 <div class="slide-content">
+                     </div>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="splide__arrows top-right-arrows">
+        <button class="splide__arrow splide__arrow--prev"></button>
+        <button class="splide__arrow splide__arrow--next"></button>
+    </div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@splidejs/splide@4.1.4/dist/js/splide.min.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html> -->
